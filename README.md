@@ -32,7 +32,7 @@ Open [guidelines.md](skills/keel-setup/guidelines.md) and paste its content into
 
 ### Agents
 
-Keel was tried in Claude Code. Any other agent is untested, and may start a skill without being asked.
+Keel was tried in Claude Code. Any other agent is untested, and may start a skill without being asked. If you try Keel in another agent, please report how it went: [CONTRIBUTING.md](CONTRIBUTING.md) says how.
 
 ## Why Keel exists
 
@@ -83,7 +83,7 @@ Keel favours care over speed. For a trivial change, skip the ticket and go strai
 ## What Keel will not do
 
 - Come as a plugin, or have versioned releases and a changelog.
-- Add a documentation page per skill, issue templates or a contributing guide.
+- Add a documentation page per skill or issue templates.
 - Create tracking issues with sub-issues.
 - Merge without asking.
 - Handle more than one repository or package per project.
@@ -98,6 +98,8 @@ The four principles are written here in Keel's own words. They come from [Andrej
 Thanks to Abdul Raheman Anas.
 
 ### Contributors
+
+A merged change or a useful run report puts your GitHub handle here. [CONTRIBUTING.md](CONTRIBUTING.md) says how.
 
 - Mohammad Adnan
 
