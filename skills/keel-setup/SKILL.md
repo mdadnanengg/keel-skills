@@ -34,7 +34,7 @@ Prepare one project for the other Keel skills by adding one Keel block to its in
 
 2. **Present** the findings in a few lines: each known item with the file it was read from, then the unknown items. A finding the user corrects becomes an answer the user gave. Done when: the user has seen every finding and every unknown.
 
-3. **Ask only what is unknown,** one question at a time, recommended answer first. Use the agent's question dialog when it has one and a numbered list otherwise. Ask one question per unknown item:
+3. **Ask only what is unknown,** one question at a time, recommended answer first. Use the agent's question dialog when it has one and a numbered list otherwise, and put what the user needs to answer into the question itself: an agent may shorten the text before it. Ask one question per unknown item:
    - package, in a workspace: which one Keel works in;
    - package manager, when the project names none or two;
    - typecheck, lint or test: which command is the real one;
@@ -56,7 +56,7 @@ Prepare one project for the other Keel skills by adding one Keel block to its in
 
    Keep the file's line endings. Done when: the file contains exactly one Keel block and every other line is unchanged.
 
-6. **Finish** with five example requests for this project, one per Keel skill (`keel-setup`, `keel-ticket`, `keel-feature`, `keel-ship`, `keel-update`), each using a real file, route or page of the project where it can. Show them in the chat only. Done when: five requests are in the chat and no file has changed since step 5.
+6. **Finish** with five example requests for this project, one per Keel skill (`keel-setup`, `keel-ticket`, `keel-feature`, `keel-ship`, `keel-update`), each using a real file, route or page of the project where it can. Show them in the chat only. When the instruction file has uncommitted changes, say that they need to reach the base branch through a pull request before `keel-feature` can run on a clean folder. Done when: five requests are in the chat and no file has changed since step 5.
 
 ### Finding the checks
 
@@ -99,7 +99,7 @@ A line that would only repeat what the project says is left out, also when the u
 
 ### Run again
 
-On a project that already has a Keel block, show the current settings after the findings in step 2 and ask what should change. Ask about an item in step 3 only when it is unknown. Then continue with step 4, and the block is updated in place.
+On a project that already has a Keel block, show the current settings after the findings in step 2 and ask what should change. Ask about an item in step 3 only when it is unknown. Then continue with step 4, and the block is updated in place. When the new block would be the same as the present one, say so and go to step 6.
 
 ## Safety rules
 

@@ -10,14 +10,14 @@ Build one ticket on its own branch and prove that it meets its acceptance criter
 
 ## Inputs
 
-- A ticket number or link, or a one-line request for a trivial change. A ticket is read with `gh`. If it cannot be read, show why and stop.
+- A ticket number or link, or a one-line request for a trivial change. A ticket is read with `gh`, comments included: a criterion the user added in a comment of their own counts like one in the ticket. If it cannot be read, show why and stop.
 - The project's Keel block, in its `CLAUDE.md` or `AGENTS.md`. With no Keel block, say so, name `keel-setup` and stop: nothing is changed. The guidelines, settings and rules used below are the ones in that block.
 
 ## Workflow
 
-Ask with the agent's question dialog when it has one and a numbered list otherwise, recommended answer first. Steps 1 to 3 say nothing unless they ask or stop.
+Ask with the agent's question dialog when it has one and a numbered list otherwise, recommended answer first. What the user needs to answer goes into the question itself: an agent may shorten the text before it. Steps 1 to 3 say nothing unless they ask or stop.
 
-1. **Check the folder.** Look for uncommitted changes, untracked files included. If there are any, list them and ask: stop so the user can commit or set them aside (recommended), or continue and leave those files untouched. A merge or rebase in progress ends the run. Done when: the folder is clean or the user has chosen.
+1. **Check the folder.** Look for uncommitted changes, untracked files included. If there are any, list them and ask: stop so the user can commit or set them aside (recommended), or continue and leave those files untouched, which `keel-ship` will not accept while they are uncommitted. A merge or rebase in progress ends the run. Done when: the folder is clean or the user has chosen.
 
 2. **Branch first.** Find the base branch: the one in the settings, or else the remote's default branch. Fetch, bring it up to date by fast-forward and create the feature branch from it. With no remote, use the local base branch as it is. If a branch for this ticket exists, continue on it. If the base branch cannot be fast-forwarded, holds commits the remote lacks, or git refuses to switch, stop and show why.
 
@@ -27,9 +27,9 @@ Ask with the agent's question dialog when it has one and a numbered list otherwi
 
 3. **Record the starting point.** Find the checks (see "Finding the checks") and run each once, the whole test command included. If the dependencies are not installed, ask before installing them from the lockfile. On a branch that already has commits, run a failing check on the base branch too: only what also fails there was already failing. If git refuses to switch there, list that failure under "Could not verify". Done when: every check is recorded as passing, already failing, "none" or could not be run, and the current branch is the feature branch.
 
-4. **Understand.** Read the ticket and only the files the work touches. Restate the goal in two or three lines and list the assumptions. With no acceptance criteria to work from, write them and have the user confirm them. If the ticket can be read two ways, an assumption is unconfirmed, or a simpler approach exists, ask, with the goal and the assumptions in the same message. Done when: no assumption is left unconfirmed.
+4. **Understand.** Read the ticket and only the files the work touches. Restate the goal in two or three lines and list the assumptions, or say there are none. With no acceptance criteria to work from, write them and have the user confirm them. If the ticket can be read two ways, an assumption is unconfirmed, or a simpler approach exists, ask, with the goal and the assumptions in the question. Done when: the goal is restated and no assumption is left unconfirmed.
 
-5. **Plan as checks.** Write a short list of steps, each tied to an acceptance criterion and each with how it will be verified. If a step needs a file the user chose to leave untouched, name the file and stop. With no ticket and more than a small change, ask first: stop and write a ticket with `keel-ticket` (recommended), or go on without one. For more than a small change, show the plan and ask: go ahead (recommended), adjust, or stop. Done when: every acceptance criterion has a step, and a plan that was shown has been accepted.
+5. **Plan as checks.** Write a short list of steps, each tied to an acceptance criterion and each with how it will be verified. If a step needs a file the user chose to leave untouched, name the file and stop. With no ticket and more than a small change, ask first: stop and write a ticket with `keel-ticket` (recommended), or go on without one. For more than a small change, show the goal and the plan in the question: go ahead (recommended), adjust, or stop. Done when: every acceptance criterion has a step, and a plan that was shown has been accepted.
 
 6. **Build the smallest change,** in the project's existing style, after taking the ordered questions under "Simplicity first" in the guidelines. A problem outside the ticket is written down for the report. Done when: each planned step is written.
 
@@ -45,7 +45,7 @@ Ask with the agent's question dialog when it has one and a numbered list otherwi
 
    Done when: every changed line traces to an acceptance criterion and every check in the files read is answered; and, for a risky diff, the second review has run and every finding is answered, or it is listed under "Could not verify".
 
-9. **Commit locally,** after confirming that the current branch is the feature branch. Stage files by name and write messages in the style of the repository's history. A failing hook is handled like a failing check in step 7. A new file that this run's tools left behind and the change does not need is removed by name. If they rewrote a tracked file the change does not need, show it and ask before putting it back. Done when: the folder is clean, apart from files the user chose to leave untouched in step 1.
+9. **Commit locally,** after confirming that the current branch is the feature branch. Stage files by name and write messages in the style of the repository's history, with no line its commits do not carry, such as a co-author. A failing hook is handled like a failing check in step 7. A new file that this run's tools left behind and the change does not need is removed by name. Files git ignores stay. If they rewrote a tracked file the change does not need, show it and ask before putting it back. Done when: the folder is clean, apart from files the user chose to leave untouched in step 1.
 
 10. **Report** in the format under "Output", in the chat. Done when: all five headings are there and every acceptance criterion has one line.
 
