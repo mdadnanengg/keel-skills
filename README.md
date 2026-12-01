@@ -1,2 +1,98 @@
-# keel-skills
-Five skills that take a coding agent from a ticket to a merged pull request in Node.js and TypeScript projects.
+# Keel
+
+Keel is five skills for coding agents that take one piece of work from a ticket to a merged pull request, for developers on Node.js and TypeScript projects.
+
+## Install
+
+Pick one route.
+
+### With the skills installer
+
+```sh
+npx skills add mdadnanengg/keel-skills
+```
+
+### By hand
+
+Run these in a Bash shell. They install into the Claude Code skills folder. Any other agent is untested: copy the `skills/keel-*` folders into its skills folder instead.
+
+```sh
+git clone https://github.com/mdadnanengg/keel-skills.git
+mkdir -p ~/.claude/skills
+cp -r keel-skills/skills/keel-* ~/.claude/skills/
+```
+
+### Only want the principles?
+
+Open [guidelines.md](skills/keel-setup/guidelines.md) and paste its content into your project's `CLAUDE.md` or `AGENTS.md`.
+
+Run `keel-setup` once in your project.
+
+## Why Keel exists
+
+Coding agents make the same four mistakes. The examples below come from a made-up bookstore API.
+
+### Assuming instead of asking
+
+**The problem:** "I asked for book search, and it picked which fields to search without asking me."
+
+**The fix:** *Think before coding.* `keel-ticket` settles open questions before the ticket exists, and `keel-feature` restates the goal and asks before building.
+
+### Building more than was asked
+
+**The problem:** "I asked for one endpoint and got a new layer, extra options and files I never wanted."
+
+**The fix:** *Simplicity first.* `keel-feature` plans the smallest change that meets the acceptance criteria.
+
+### Changing unrelated code
+
+**The problem:** "I asked for a price fix, and the diff also renamed and reformatted code that had nothing to do with it."
+
+**The fix:** *Surgical changes.* `keel-feature` works on its own branch, and every changed line must trace to an acceptance criterion.
+
+### Stopping without proof
+
+**The problem:** "It said the order bug was fixed, but it had never run anything to check."
+
+**The fix:** *Goal-driven execution.* `keel-feature` loops until each acceptance criterion passes, and `keel-ship` waits for CI before asking to merge.
+
+## The skills
+
+| Skill | What it does | It is working if |
+|---|---|---|
+| [`keel-setup`](skills/keel-setup/SKILL.md) *not built yet* | Reads your project and adds the Keel block to its instruction file. | It asks only what it cannot detect and touches nothing outside the block. |
+| [`keel-ticket`](skills/keel-ticket/SKILL.md) *not built yet* | Writes one ticket with checkable acceptance criteria. | You can confirm every criterion by running or clicking something. |
+| [`keel-feature`](skills/keel-feature/SKILL.md) *not built yet* | Branches, plans, builds, verifies, reviews and commits locally. | Every changed line traces to an acceptance criterion. |
+| [`keel-ship`](skills/keel-ship/SKILL.md) *not built yet* | Pushes, opens the pull request, waits for CI, asks, merges and cleans up. | Nothing is merged until CI has finished and you have said yes. |
+| [`keel-update`](skills/keel-update/SKILL.md) *not built yet* | Brings the installed kit up to date. | The kit is current and your project is unchanged. |
+
+## The workflow
+
+`keel-setup` once, then `keel-ticket` → `keel-feature` → `keel-ship` for each piece of work.
+
+## The honest tradeoff
+
+Keel favours care over speed. For a trivial change, skip the ticket and go straight to `keel-feature` with a one-line request.
+
+## What Keel will not do
+
+- Come as a plugin, or have versioned releases and a changelog.
+- Add a documentation page per skill, issue templates or a contributing guide.
+- Create tracking issues with sub-issues.
+- Merge without asking.
+- Handle more than one repository or package per project.
+- Work with languages other than JavaScript and TypeScript.
+- Offer separate skills for review, debugging, status, releases or docs.
+- Deploy. Keel ends at the merged pull request.
+
+## Credits
+
+The four principles are written here in Keel's own words. They come from [Andrej Karpathy's public notes on coding with agents](https://x.com/karpathy/status/2015883857489522876).
+
+### Contributors
+
+- Mohammad Adnan
+
+## Licence
+
+[MIT](LICENSE)
