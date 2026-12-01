@@ -12,9 +12,11 @@ Pick one route.
 npx skills add mdadnanengg/keel-skills
 ```
 
+Installed into a project, the kit adds `.agents/`, `.claude/` and `skills-lock.json` to it. Commit them before you run `keel-feature`, which wants a clean folder.
+
 ### By hand
 
-Run these in a Bash shell. They install into the Claude Code skills folder. Any other agent is untested: copy the `skills/keel-*` folders into its skills folder instead.
+Run these in a Bash shell. They install into the Claude Code skills folder. For another agent, copy the `skills/keel-*` folders into its skills folder instead.
 
 ```sh
 git clone https://github.com/mdadnanengg/keel-skills.git
@@ -22,15 +24,19 @@ mkdir -p ~/.claude/skills
 cp -r keel-skills/skills/keel-* ~/.claude/skills/
 ```
 
+After either route, run `keel-setup` once in your project, and commit the file it changes through a pull request.
+
 ### Only want the principles?
 
 Open [guidelines.md](skills/keel-setup/guidelines.md) and paste its content into your project's `CLAUDE.md` or `AGENTS.md`.
 
-Run `keel-setup` once in your project.
+### Agents
+
+Keel was tried in Claude Code. Any other agent is untested, and may start a skill without being asked.
 
 ## Why Keel exists
 
-Coding agents make the same four mistakes. The examples below come from a made-up bookstore API.
+Coding agents make the same four mistakes. The examples below come from a made-up bookstore API. [EXAMPLES.md](EXAMPLES.md) shows the same four with and without Keel.
 
 ### Assuming instead of asking
 
@@ -64,7 +70,7 @@ Coding agents make the same four mistakes. The examples below come from a made-u
 | [`keel-ticket`](skills/keel-ticket/SKILL.md) | Writes one ticket with checkable acceptance criteria. | You can confirm every criterion by running or clicking something. |
 | [`keel-feature`](skills/keel-feature/SKILL.md) | Branches, plans, builds, verifies, reviews and commits locally. | Every changed line traces to an acceptance criterion. |
 | [`keel-ship`](skills/keel-ship/SKILL.md) | Pushes, opens the pull request, waits for CI, asks, merges and cleans up. | Nothing is merged until CI has finished and you have said yes. |
-| [`keel-update`](skills/keel-update/SKILL.md) | Brings the installed kit up to date. | The kit is current and your project is unchanged. |
+| [`keel-update`](skills/keel-update/SKILL.md) | Brings the installed kit up to date. | The kit is current and no edit of yours was lost. |
 
 ## The workflow
 

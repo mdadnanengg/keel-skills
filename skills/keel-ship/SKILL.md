@@ -27,11 +27,11 @@ Ask with the agent's question dialog when it has one and a numbered list otherwi
    | There are no uncommitted changes, untracked files included | "These files are not committed:" followed by the list |
    | The branch has commits beyond the base branch | "This branch has nothing to ship." |
 
-   Uncommitted work can mean that `keel-feature` stopped before committing, so name it there. A detached HEAD, or a merge or rebase in progress, also ends the run: say which. A branch already merged into the base branch by a pull request, at its latest commit, has nothing to ship: name that pull request. When all pass, read the ticket with `gh`. If it cannot be read, show why and stop. Done when: all four checks pass and the ticket, if there is one, has been read.
+   Uncommitted work can mean that `keel-feature` stopped before committing, so name it there. A detached HEAD, or a merge or rebase in progress, also ends the run: say which. A branch already merged into the base branch by a pull request, at its latest commit, has nothing to ship: name that pull request. When all pass, read the ticket with `gh`, comments included. If it cannot be read, show why and stop. Done when: all four checks pass and the ticket, if there is one, has been read.
 
-2. **Last gate.** Find the checks (see "Finding the checks") and run each once, the whole test command included. The gate fails when a check fails, cannot be run or rewrites a tracked file. A failure ends the run here, before any push: show it and name `keel-feature` as the way to fix it. A failure that also happens on the base branch counts the same. If the `keel-feature` report listed it as already failing, say so and recommend fixing it first as its own ticket (`keel-ticket`, then `keel-feature`).
+2. **Last gate.** Find the checks (see "Finding the checks") and run each once, the whole test command included. If the dependencies are not installed, ask before installing them from the lockfile. The gate fails when a check fails, cannot be run or rewrites a tracked file. A failure ends the run here, before any push: show it and name `keel-feature` as the way to fix it. A failure that also happens on the base branch counts the same. If the `keel-feature` report listed it as already failing, say so and recommend fixing it first as its own ticket (`keel-ticket`, then `keel-feature`).
 
-   A new file that a check left behind is removed by name. A tracked file that a check rewrote is shown, and put back only after the user's yes. Done when: every check passes or is "none", and the folder has no uncommitted changes.
+   A new file that a check left behind is removed by name. Files git ignores stay. A tracked file that a check rewrote is shown, and put back only after the user's yes. Done when: every check passes or is "none", and the folder has no uncommitted changes.
 
 3. **Push.** First read every commit the base branch lacks, since a push sends them all. If one holds a `.env` file other than an example such as `.env.example`, or anything that looks like a secret, name the file and the commit, never the value, and stop. Otherwise push the branch under its own name and set it as the upstream. Done when: the remote branch is at the same commit as the local one.
 
@@ -63,7 +63,7 @@ Ask with the agent's question dialog when it has one and a numbered list otherwi
 
 7. **On a failed check,** end by naming the check and its message again, with `keel-feature` as the way to fix it. Its new commits stay local until `keel-ship` runs again. Done when: no check failed, or the user has the name, the message and the next skill.
 
-8. **After merging.** Only on the answer "merge": read the checks once more, and if the result has changed, go back to step 6. Then merge with `gh pr merge`, that method and `--match-head-commit` set to the commit that was checked. If GitHub refuses, or the pull request does not read as merged afterwards (a merge queue, for example), show why, say what is still open and delete nothing. Once it reads as merged, in this order:
+8. **After merging.** Only on the answer "merge": read the checks once more, and if the result has changed, go back to step 6. Then merge with `gh pr merge`, that method and `--match-head-commit` set to the commit that was checked. The merge message has no line the repository's history does not carry. If GitHub refuses, or the pull request does not read as merged afterwards (a merge queue, for example), show why, say what is still open and delete nothing. Once it reads as merged, in this order:
    - Switch to the base branch and fast-forward it from the remote, fetching only that branch. If either fails, show why and delete nothing.
    - Delete the local branch with `git branch -d`. If git refuses, show `git branch -D <branch>` and run it only after the user approves that command.
    - Delete the branch on the remote, unless it is already gone. Keep it if an open pull request is based on it.
@@ -95,7 +95,8 @@ The checks are typecheck, lint and test.
 Closes #<ticket>
 ```
 
-- Every criterion of the ticket has its own line. The evidence comes from the `keel-feature` report when it is in the conversation, and from the last gate's results otherwise. A criterion that neither proves stays unticked and says "not verified".
+- The body holds only what the template shows: no line about the agent, and no path on the user's computer.
+- Every criterion of the ticket has its own line, as has one the user added in a comment of their own. The evidence comes from the `keel-feature` report when it is in the conversation, and from the last gate's results otherwise. A criterion that neither proves stays unticked and says "not verified".
 - With no ticket, leave out the `Closes` line, and list the report's criteria or write "No ticket."
 - Undo is hard when reverting the merge would not put things back, as with a schema or migration change, deleted or rewritten data, or something sent or published. Otherwise it is easy.
 
