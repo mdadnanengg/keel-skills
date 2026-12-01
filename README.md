@@ -95,6 +95,8 @@ Keel favours care over speed. For a trivial change, skip the ticket and go strai
 
 The four principles are written here in Keel's own words. They come from [Andrej Karpathy's public notes on coding with agents](https://x.com/karpathy/status/2015883857489522876).
 
+Thanks to Abdul Raheman Anas.
+
 ### Contributors
 
 - Mohammad Adnan
