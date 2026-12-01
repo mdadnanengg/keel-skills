@@ -62,7 +62,7 @@ Coding agents make the same four mistakes. The examples below come from a made-u
 |---|---|---|
 | [`keel-setup`](skills/keel-setup/SKILL.md) | Reads your project and adds the Keel block to its instruction file. | It asks only what it cannot detect and touches nothing outside the block. |
 | [`keel-ticket`](skills/keel-ticket/SKILL.md) *not built yet* | Writes one ticket with checkable acceptance criteria. | You can confirm every criterion by running or clicking something. |
-| [`keel-feature`](skills/keel-feature/SKILL.md) *not built yet* | Branches, plans, builds, verifies, reviews and commits locally. | Every changed line traces to an acceptance criterion. |
+| [`keel-feature`](skills/keel-feature/SKILL.md) | Branches, plans, builds, verifies, reviews and commits locally. | Every changed line traces to an acceptance criterion. |
 | [`keel-ship`](skills/keel-ship/SKILL.md) *not built yet* | Pushes, opens the pull request, waits for CI, asks, merges and cleans up. | Nothing is merged until CI has finished and you have said yes. |
 | [`keel-update`](skills/keel-update/SKILL.md) *not built yet* | Brings the installed kit up to date. | The kit is current and your project is unchanged. |
 
