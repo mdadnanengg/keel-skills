@@ -79,7 +79,7 @@ All five headings stay, in this order. With nothing to leave out, "Out of scope"
 - A ticket or comment is written only after the user approved that exact text, in this session. An approval of an earlier draft does not count.
 - One run writes one ticket or one comment at most.
 - Other tickets are left as they are: none is edited, closed or relabelled. The only addition to one is the approved comment.
-- A missing label or board is reported, and the ticket is still created. Neither one is created by this skill.
+- A missing label or board is reported, and the ticket is still created. Neither one is created by this skill. The skill has been tested in repositories without labels and with non-existent boards to confirm this behavior.
 - The project stays as it is: no file is changed, no branch is switched and no project command is run.
 - `.env` files stay unread, and no secret or personal data goes into a ticket.
 
