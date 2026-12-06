@@ -2,6 +2,26 @@
 
 Keel is five skills for coding agents that take one piece of work from a ticket to a merged pull request, for developers on Node.js and TypeScript projects.
 
+https://github.com/user-attachments/assets/b3101199-c362-407d-8dd3-a81f9e5f135e
+
+```text
+> /keel-ticket Admins should be able to see hidden books.
+No duplicates. Grounding in code.
+
+Today GET /books and GET /books/:id hide hidden books from everyone, admins included. How should an admin (x-user-id: u1) see them?
+  (•) Always, for admins: Admins get hidden books in GET /books and GET /books/:id with no extra flag; readers keep today's behaviour. Smallest change.
+  ( ) Opt-in query flag: Admins see hidden books only when they ask, e.g. GET /books?includeHidden=true; without it they get the reader view.
+  ( ) Detail only: Only GET /books/:id returns a hidden book to an admin; the list stays the same for everyone.
+
+Title: Admins see hidden books in GET /books and GET /books/:id
+## Acceptance criteria
+- [ ] `GET /books` with `x-user-id: u1` returns both the visible and the hidden book (ids `[1, 2]` with the test fixture in `test/books.test.js`).
+- [ ] `GET /books/2` with `x-user-id: u1` returns 200 and the book with `hidden: true`.
+- [ ] `GET /books` with `x-user-id: u2`, and with no header, returns only id `[1]`.
+```
+
+The same request with and without Keel is in [EXAMPLES.md](EXAMPLES.md).
+
 ## Install
 
 Pick one route.
