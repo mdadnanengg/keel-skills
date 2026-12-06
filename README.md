@@ -1,6 +1,6 @@
 # Keel
 
-Keel is five skills for coding agents that take one piece of work from a ticket to a merged pull request, for developers on Node.js and TypeScript projects.
+Five skills that make your coding agent ask before it builds. Keel takes one piece of work from a ticket to a merged pull request, for developers on Node.js and TypeScript projects.
 
 https://github.com/user-attachments/assets/b3101199-c362-407d-8dd3-a81f9e5f135e
 
@@ -22,39 +22,7 @@ Title: Admins see hidden books in GET /books and GET /books/:id
 
 The same request with and without Keel is in [EXAMPLES.md](EXAMPLES.md).
 
-## Install
-
-Pick one route.
-
-### With the skills installer
-
-```sh
-npx skills add mdadnanengg/keel-skills
-```
-
-Installed into a project, the kit adds `.agents/`, `.claude/` and `skills-lock.json` to it. Commit them before you run `keel-feature`, which wants a clean folder.
-
-### By hand
-
-Run these in a Bash shell. They install into the Claude Code skills folder. For another agent, copy the `skills/keel-*` folders into its skills folder instead.
-
-```sh
-git clone https://github.com/mdadnanengg/keel-skills.git
-mkdir -p ~/.claude/skills
-cp -r keel-skills/skills/keel-* ~/.claude/skills/
-```
-
-After either route, run `keel-setup` once in your project, and commit the file it changes through a pull request.
-
-### Only want the principles?
-
-Open [guidelines.md](skills/keel-setup/guidelines.md) and paste its content into your project's `CLAUDE.md` or `AGENTS.md`.
-
-### Agents
-
-Keel was tried in Claude Code. Any other agent is untested, and may start a skill without being asked. If you try Keel in another agent, please report how it went: [CONTRIBUTING.md](CONTRIBUTING.md) says how.
-
-## Why Keel exists
+## Why it is needed
 
 Coding agents make the same four mistakes. The examples below come from a made-up bookstore API. [EXAMPLES.md](EXAMPLES.md) shows the same four with and without Keel.
 
@@ -82,7 +50,9 @@ Coding agents make the same four mistakes. The examples below come from a made-u
 
 **The fix:** *Goal-driven execution.* `keel-feature` loops until each acceptance criterion passes, and `keel-ship` waits for CI before asking to merge.
 
-## The skills
+## What it is
+
+Five skills: one sets up your project, three take each piece of work from ticket to merged pull request, and one keeps the kit up to date.
 
 | Skill | What it does | It is working if |
 |---|---|---|
@@ -92,15 +62,9 @@ Coding agents make the same four mistakes. The examples below come from a made-u
 | [`keel-ship`](skills/keel-ship/SKILL.md) | Pushes, opens the pull request, waits for CI, asks, merges and cleans up. | Nothing is merged until CI has finished and you have said yes. |
 | [`keel-update`](skills/keel-update/SKILL.md) | Brings the installed kit up to date. | The kit is current and no edit of yours was lost. |
 
-## The workflow
-
-`keel-setup` once, then `keel-ticket` → `keel-feature` → `keel-ship` for each piece of work.
-
-## The honest tradeoff
-
 Keel favours care over speed. For a trivial change, skip the ticket and go straight to `keel-feature` with a one-line request.
 
-## What Keel will not do
+### What Keel will not do
 
 - Come as a plugin, or have versioned releases and a changelog.
 - Add a documentation page per skill or issue templates.
@@ -110,6 +74,44 @@ Keel favours care over speed. For a trivial change, skip the ticket and go strai
 - Work with languages other than JavaScript and TypeScript.
 - Offer separate skills for review, debugging, status, releases or docs.
 - Deploy. Keel ends at the merged pull request.
+
+## How to use it
+
+### 1. Install
+
+Pick one route.
+
+**With the skills installer:**
+
+```sh
+npx skills add mdadnanengg/keel-skills
+```
+
+Installed into a project, the kit adds `.agents/`, `.claude/` and `skills-lock.json` to it. Commit them before you run `keel-feature`, which wants a clean folder.
+
+**By hand:** run these in a Bash shell. They install into the Claude Code skills folder. For another agent, copy the `skills/keel-*` folders into its skills folder instead.
+
+```sh
+git clone https://github.com/mdadnanengg/keel-skills.git
+mkdir -p ~/.claude/skills
+cp -r keel-skills/skills/keel-* ~/.claude/skills/
+```
+
+### 2. Set up your project
+
+Run `keel-setup` once in your project, and commit the file it changes through a pull request.
+
+### 3. Run it for each piece of work
+
+`keel-ticket` → `keel-feature` → `keel-ship`.
+
+### Only want the principles?
+
+Open [guidelines.md](skills/keel-setup/guidelines.md) and paste its content into your project's `CLAUDE.md` or `AGENTS.md`.
+
+### Agents
+
+Keel was tried in Claude Code. Any other agent is untested, and may start a skill without being asked. If you try Keel in another agent, please report how it went: [CONTRIBUTING.md](CONTRIBUTING.md) says how.
 
 ## Credits
 
