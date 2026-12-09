@@ -56,14 +56,14 @@ Ask with the agent's question dialog when it has one and a numbered list otherwi
 
    Then ask: merge, leave open (the pull request waits as it is) or stop (more changes are wanted, so name `keel-feature`).
    - Merge is offered only after passed or no checks, and only when the pull request is free to merge. A conflicting or protected one is shown as GitHub reports it.
-   - Merge is listed first, as recommended, only when every check passed and the risk is "easy to undo". Otherwise leave open is.
+   - Merge is listed first, as recommended, only when every check passed and the risk is "easy to undo". Otherwise leave open is listed first.
    - The merge option names the method: squash, unless a project rule or the repository's settings call for another. After no checks, it also says that nothing was verified.
 
    Done when: the user has answered.
 
 7. **On a failed check,** end by naming the check and its message again, with `keel-feature` as the way to fix it. Its new commits stay local until `keel-ship` runs again. Done when: no check failed, or the user has the name, the message and the next skill.
 
-8. **After merging.** Only on the answer "merge": read the checks once more, and if the result has changed, go back to step 6. Then merge with `gh pr merge`, that method and `--match-head-commit` set to the commit that was checked. The merge message has no line the repository's history does not carry. If GitHub refuses, or the pull request does not read as merged afterwards (a merge queue, for example), show why, say what is still open and delete nothing. Once it reads as merged, in this order:
+8. **Merge and clean up.** Only on the answer "merge": read the checks once more, and if the result has changed, go back to step 6. Then merge with `gh pr merge`, that method and `--match-head-commit` set to the commit that was checked. The merge message has no line the repository's history does not carry. If GitHub refuses, or the pull request does not read as merged afterwards (a merge queue, for example), show why, say what is still open and delete nothing. Once it reads as merged, in this order:
    - Switch to the base branch and fast-forward it from the remote, fetching only that branch. If either fails, show why and delete nothing.
    - Delete the local branch with `git branch -d`. If git refuses, show `git branch -D <branch>` and run it only after the user approves that command.
    - Delete the branch on the remote, unless it is already gone. Keep it if an open pull request is based on it.

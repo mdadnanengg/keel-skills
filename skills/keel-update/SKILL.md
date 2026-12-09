@@ -45,7 +45,7 @@ Ask with the agent's question dialog when it has one and a numbered list otherwi
 
 ## Safety rules
 
-- The git safety rules in the Keel block. A clone with local changes is shown and left alone.
+- No command that can discard work or rewrite history is run. A clone with local changes is shown and left alone.
 - An edited installed file is replaced only after a yes for that file.
 - Only the kit's own folders are touched: the clone and the installed `keel-*` folders. The one exception is the installer's record file, which the installer writes itself.
 

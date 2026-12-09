@@ -20,7 +20,7 @@ Title: Admins see hidden books in GET /books and GET /books/:id
 - [ ] `GET /books` with `x-user-id: u2`, and with no header, returns only id `[1]`.
 ```
 
-The same request with and without Keel is in [EXAMPLES.md](EXAMPLES.md).
+[EXAMPLES.md](EXAMPLES.md) shows this request on another project, with and without Keel.
 
 ## Why it is needed
 
@@ -81,13 +81,13 @@ Keel favours care over speed. For a trivial change, skip the ticket and go strai
 
 Pick one route.
 
-**With the skills installer:**
+**With the skills installer,** for Claude Code:
 
 ```sh
-npx skills add mdadnanengg/keel-skills
+npx skills add mdadnanengg/keel-skills -g -a claude-code
 ```
 
-Installed into a project, the kit adds `.agents/`, `.claude/` and `skills-lock.json` to it. Commit them before you run `keel-feature`, which wants a clean folder.
+`-g` installs for your user, so nothing is added to your project. `-a` names the agent; leave it out and the installer asks which agents to install for. Without `-g` the kit goes into the project and adds `.agents/`, `.claude/` and `skills-lock.json` to it: commit them before you run `keel-feature`, which wants a clean folder.
 
 **By hand:** run these in a Bash shell. They install into the Claude Code skills folder. For another agent, copy the `skills/keel-*` folders into its skills folder instead.
 
@@ -99,11 +99,21 @@ cp -r keel-skills/skills/keel-* ~/.claude/skills/
 
 ### 2. Set up your project
 
-Run `keel-setup` once in your project, and commit the file it changes through a pull request.
+A Keel skill starts only when you type it. In Claude Code, type a slash and the skill's name:
+
+```text
+/keel-setup
+```
+
+Run it once in your project, and commit the file it changes through a pull request.
 
 ### 3. Run it for each piece of work
 
-`keel-ticket` → `keel-feature` → `keel-ship`.
+```text
+/keel-ticket <what you want, in plain words>
+/keel-feature <ticket number>
+/keel-ship
+```
 
 ### Only want the principles?
 

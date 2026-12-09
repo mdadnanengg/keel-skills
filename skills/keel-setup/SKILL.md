@@ -22,7 +22,7 @@ Prepare one project for the other Keel skills by adding one Keel block to its in
    | Package | the workspace settings, every `package.json` | there is more than one package |
    | Package manager | the `packageManager` field, then the lockfile | neither names one, or two lockfiles disagree |
    | Framework, data layer | the dependencies | never; with several, all of them are named |
-   | Typecheck, lint, test | see "Finding the checks" | two commands could be the one |
+   | Typecheck, lint, test | see "Finding the checks" | more than one command could be the one |
    | Base branch | the remote's default branch | there is no remote, or the workflows check pull requests only into other branches |
    | Dev command and address | scripts, framework config | there is a user interface, and the command or the address is not plain from the project |
    | Instruction file | see "Choosing the file" | no single file can be chosen |
@@ -62,7 +62,7 @@ Prepare one project for the other Keel skills by adding one Keel block to its in
 
 - A candidate is a `package.json` script that does only that check, ends by itself and rewrites no source file. A watch script, a script that fixes files, and the `test` script npm writes into a new project are not candidates.
 - A script that only runs part of another candidate, or the same one with extra options, is not a second candidate.
-- With two candidates, the only one that a workflow runs is the check. Otherwise the check is unknown.
+- With more than one candidate, the only one that a workflow runs is the check. Otherwise the check is unknown.
 - With no candidate, an installed tool that has its config file is the check, through the package manager: `npx tsc --noEmit` for TypeScript in an npm project. With no such tool the check is "none".
 
 ### Choosing the file
