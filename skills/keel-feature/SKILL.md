@@ -45,7 +45,7 @@ Ask with the agent's question dialog when it has one and a numbered list otherwi
 
    Done when: every changed line traces to an acceptance criterion and every check in the files read is answered; and, for a risky diff, the second review has run and every finding is answered, or it is listed under "Could not verify".
 
-9. **Commit locally,** after confirming that the current branch is the feature branch. Stage files by name and write messages in the style of the repository's history, with no line its commits do not carry, such as a co-author. A failing hook is handled like a failing check in step 7. A new file that this run's tools left behind and the change does not need is removed by name. Files git ignores stay. If they rewrote a tracked file the change does not need, show it and ask before putting it back. Done when: the folder is clean, apart from files the user chose to leave untouched in step 1.
+9. **Commit locally,** after confirming that the current branch is the feature branch. Stage files by name and write messages in the style of the repository's history, with no line its commits do not carry, such as a co-author. A failing hook is handled like a failing check in step 7. A new file that this run's tools left behind and the change does not need is removed by name. Files git ignores stay. If those tools rewrote a tracked file the change does not need, show it and ask before putting it back. Done when: the folder is clean, apart from files the user chose to leave untouched in step 1.
 
 10. **Report** in the format under "Output", in the chat. Done when: all five headings are there and every acceptance criterion has one line.
 
@@ -53,7 +53,7 @@ Ask with the agent's question dialog when it has one and a numbered list otherwi
 
 - A command in the settings is the check. The package and the package manager are the ones named under Rules, or else those the project itself shows.
 - Otherwise, look in `package.json` for a script that runs just that check, finishes without help and leaves source files as they are. Watch scripts, fixing scripts and the `test` script that npm fills in for a new project do not count. A variant of one script, or a part of it, is not another choice.
-- If two scripts are left, the check is the single one that a workflow under `.github/workflows/` runs. If no workflow settles it, ask which one it is.
+- If more than one script is left, the check is the single one that a workflow under `.github/workflows/` runs. If no workflow settles it, ask which one it is.
 - If none is left, use the tool that is installed and has its config file, run through the package manager, such as `npx tsc --noEmit` for TypeScript with npm. Without such a tool the check is "none".
 
 ### Small changes and risky diffs

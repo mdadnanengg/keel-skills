@@ -5,7 +5,7 @@ Rules for anyone, person or agent, who changes this kit.
 - A skill is a folder `skills/keel-<skill>/`, named exactly like the skill, holding `SKILL.md`.
 - A reference file sits beside its `SKILL.md`, has a lower-case, hyphenated name and is read only by that skill.
 - A skill reads only its own folder and the user's project, never the repository root or another skill's folder.
-- Each rule or template exists in one file only. Another file that needs it links to it or names it.
+- Each rule or template exists in one file only. Another file that needs it links to it or names it; a skill that cannot read that file restates it in its own words.
 - `SKILL.md` front matter: `name`, a one-line `description` (what it does, when to run it), `disable-model-invocation: true`.
 - Then `# keel-<skill>`, one sentence on its single job, and `## Inputs`, `## Workflow`, `## Safety rules`, `## Output`, `## Next`.
 - Workflow steps are numbered and named, and each ends with a "Done when:" line that can be checked.
